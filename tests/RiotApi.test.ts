@@ -1,15 +1,16 @@
 import { RiotApi } from '../src/core/RiotApi';
 import { RiotClient } from '../src/core/RiotClient';
 import { AuthApi } from '../src/endpoints/AuthApi';
-import { PvpApi } from '../src/endpoints/PvpApi';
-import { StoreApi } from '../src/endpoints/StoreApi';
 import { ContractApi } from '../src/endpoints/ContractApi';
-import { PreGameApi } from '../src/endpoints/PreGameApi';
-import { NewsFeedApi } from '../src/endpoints/NewsFeedApi';
-import { PartyApi } from '../src/endpoints/PartyApi';
 import { CoreGameApi } from '../src/endpoints/CoreGameApi';
 import { EsportsApi } from '../src/endpoints/EsportsApi';
+import { GoldstarsApi } from '../src/endpoints/GoldstarsApi';
+import { NewsFeedApi } from '../src/endpoints/NewsFeedApi';
+import { PartyApi } from '../src/endpoints/PartyApi';
+import { PreGameApi } from '../src/endpoints/PreGameApi';
+import { PvpApi } from '../src/endpoints/PvpApi';
 import { RestrictionsApi } from '../src/endpoints/RestrictionsApi';
+import { StoreApi } from '../src/endpoints/StoreApi';
 
 jest.mock('../src/core/RiotClient');
 
@@ -31,5 +32,6 @@ describe('RiotApi', () => {
     expect(api.coreGameApi).toBeInstanceOf(CoreGameApi);
     expect(api.esportsApi).toBeInstanceOf(EsportsApi);
     expect(api.restrictionsApi).toBeInstanceOf(RestrictionsApi);
+    expect(api.goldstarsApi).toBeInstanceOf(GoldstarsApi);
   });
 });

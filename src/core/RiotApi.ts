@@ -1,19 +1,18 @@
 
 import { RiotClient } from './RiotClient';
-
 import { AuthApi } from '../endpoints/AuthApi';
-import { PvpApi } from '../endpoints/PvpApi';
-import { StoreApi } from '../endpoints/StoreApi';
+import { BloomlineApi } from '../endpoints/BloomlineApi';
 import { ContractApi } from '../endpoints/ContractApi';
-import { PreGameApi } from '../endpoints/PreGameApi';
+import { CoreGameApi } from '../endpoints/CoreGameApi';
+import { EsportsApi } from '../endpoints/EsportsApi';
+import { FavoritesApi } from '../endpoints/FavoritesApi';
+import { GoldstarsApi } from '../endpoints/GoldstarsApi';
 import { NewsFeedApi } from '../endpoints/NewsFeedApi';
 import { PartyApi } from '../endpoints/PartyApi';
-import { CoreGameApi } from '../endpoints/CoreGameApi';
-import { FavoritesApi } from '../endpoints/FavoritesApi';
-import { EsportsApi } from '../endpoints/EsportsApi';
+import { PreGameApi } from '../endpoints/PreGameApi';
+import { PvpApi } from '../endpoints/PvpApi';
 import { RestrictionsApi } from '../endpoints/RestrictionsApi';
-import { BloomlineApi } from '../endpoints/BloomlineApi';
-
+import { StoreApi } from '../endpoints/StoreApi';
 import { RiotClientConfig } from '../types/Base/RiotClientConfig';
 
 class RiotApi {
@@ -31,6 +30,7 @@ class RiotApi {
   public esportsApi: EsportsApi;
   public restrictionsApi: RestrictionsApi;
   public bloomlineApi: BloomlineApi;
+  public goldstarsApi: GoldstarsApi;
 
   constructor(config: RiotClientConfig) {
     this.client = new RiotClient({
@@ -50,6 +50,7 @@ class RiotApi {
     this.esportsApi = new EsportsApi(this.client);
     this.restrictionsApi = new RestrictionsApi(this.client);
     this.bloomlineApi = new BloomlineApi(this.client);
+    this.goldstarsApi = new GoldstarsApi(this.client);
   }
 }
 

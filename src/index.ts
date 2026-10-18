@@ -15,6 +15,7 @@ export * from './endpoints/RestrictionsApi';
 export * from './endpoints/PartyApi';
 export * from './endpoints/FavoritesApi';
 export * from './endpoints/BloomlineApi';
+export * from './endpoints/GoldstarsApi';
 
 // Types
 export * from './types';
