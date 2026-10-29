@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { weakUUIDSchema, millisSchema, dateSchema } from '../Shared/Common';
+import { weakUUIDSchema, characterIDSchema, millisSchema, dateSchema } from '../Shared/Common';
 
 
 export const HighestRewardedLevelEntrySchema = z.object({
@@ -9,9 +9,8 @@ export const HighestRewardedLevelEntrySchema = z.object({
 export type HighestRewardedLevelEntry = z.input<typeof HighestRewardedLevelEntrySchema>;
 
 export const ContractProgressionSchema = z.object({
+  Version: z.number(),
   TotalProgressionEarned: z.number(),
-  TotalProgressionEarnedVersion: z.number(),
-  HighestRewardedLevel: z.record(z.string(), HighestRewardedLevelEntrySchema),
 });
 export type ContractProgression = z.input<typeof ContractProgressionSchema>;
 
@@ -88,8 +87,15 @@ export const MissionSchema = z.object({
 });
 export type Mission = z.input<typeof MissionSchema>;
 
+export const ActiveRecruitmentEventProgressSchema = z.object({
+  AgentID: characterIDSchema,
+  Version: z.number(),
+  CounterID: weakUUIDSchema,
+  ProgressionEarned: z.number(),
+});
+export type ActiveRecruitmentEventProgress = z.input<typeof ActiveRecruitmentEventProgressSchema>;
+
 export const MissionMetadataSchema = z.object({
-  NPECompleted: z.boolean(),
   WeeklyCheckpoint: dateSchema,
   WeeklyRefillTime: dateSchema,
 });
@@ -99,12 +105,11 @@ export const ContractsSchema = z.object({
   Version: z.number(),
   Subject: weakUUIDSchema.describe('Player UUID'),
   Contracts: z.array(ContractSchema),
-  ProcessedMatches: z.array(ProcessedMatchSchema),
-  ActiveSpecialContract: weakUUIDSchema,
+  ActiveRecruitmentEventProgress: ActiveRecruitmentEventProgressSchema,
   Missions: z.array(MissionSchema),
   MissionMetadata: MissionMetadataSchema,
+  BTEMilestone: z.number(),
 });
 
 export type ContractsResponse = z.input<typeof ContractsSchema>;
-
 
