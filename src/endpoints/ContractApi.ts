@@ -1,8 +1,8 @@
-import type { ContractsResponse } from '../types/Contract/Contracts';
-
 import { IRiotClient } from '../types/Base/IRiotClient';
 import { RequestOptions } from '../types/Base/RequestOptions';
 
+import type { ActiveRecruitmentEventResponse } from '../types/Contract/ActiveRecruitmentEvent';
+import type { ContractsResponse } from '../types/Contract/Contracts';
 import type { Region } from '../types/Shared/ValorantType';
 
 export class ContractApi {
@@ -10,6 +10,17 @@ export class ContractApi {
 
   constructor(client: IRiotClient) {
     this.client = client;
+  }
+
+  public async getActiveRecruitmentEvent(region: Region, options?: RequestOptions) {
+    return this.client.requestPD<ActiveRecruitmentEventResponse>(
+      region,
+      'contracts/v1/agents/activeRecruitmentEvent',
+      {
+        method: 'GET',
+        signal: options?.signal,
+      }
+    );
   }
 
   /**
