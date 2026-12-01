@@ -26,6 +26,17 @@ describe('PartyApi', () => {
     );
   });
 
+  it('fetches regional queue modes without requiring a party ID', async () => {
+    const signal = new AbortController().signal;
+    const configs = { Queues: [{ QueueID: 'abilitydraftarena', Mode: 'AbilityDraftArenaGameMode' }] };
+    mockClient.requestGLZ.mockResolvedValue(configs);
+
+    await expect(api.getCustomGameConfigs('ap', { signal })).resolves.toEqual(configs);
+    expect(mockClient.requestGLZ).toHaveBeenCalledWith(
+      'ap', 'parties/v1/parties/customgameconfigs', { method: 'GET', signal }
+    );
+  });
+
   it('changeQueue sends queueID in data', async () => {
     await api.changeQueue('na', 'party-id', 'competitive');
     expect(mockClient.requestGLZ).toHaveBeenCalledWith(

@@ -10,6 +10,14 @@ import {
   mapIDSchema,
 } from '../Shared/Common';
 
+export const CustomGameConfigsSchema = z.object({
+  Queues: z.array(z.object({
+    QueueID: queueIDSchema,
+    Mode: gameModeSchema,
+  })),
+});
+export type CustomGameConfigsResponse = z.input<typeof CustomGameConfigsSchema>;
+
 export const PartyMemberIdentitySchema = z.object({
   Subject: playerUUIDSchema,
   PlayerCardID: cardIDSchema,

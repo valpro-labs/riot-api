@@ -3,6 +3,7 @@ import { RequestOptions } from '../types/Base/RequestOptions';
 import { Region } from '../types/Shared/ValorantType';
 
 import {
+  CustomGameConfigsResponse,
   PartyInviteResponse,
   PartyJoinByCodeResponse,
   PartyResponse,
@@ -13,6 +14,15 @@ export class PartyApi {
 
   constructor(client: IRiotClient) {
     this.client = client;
+  }
+
+  /** Fetch the regional queue configuration, including each queue's gameplay mode. */
+  public getCustomGameConfigs(region: Region, options?: RequestOptions) {
+    return this.client.requestGLZ<CustomGameConfigsResponse>(
+      region,
+      'parties/v1/parties/customgameconfigs',
+      { method: 'GET', signal: options?.signal }
+    );
   }
 
   /**
