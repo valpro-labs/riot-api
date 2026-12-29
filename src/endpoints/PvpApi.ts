@@ -2,6 +2,7 @@ import type { AccountXPResponse } from '../types/Pvp/AccountXP';
 import type { CompetitiveUpdatesResponse } from '../types/Pvp/CompetitiveUpdates';
 import type { PlayerLoadoutResponse } from '../types/Pvp/PlayerLoadout';
 import type { PlayerMMRResponse } from '../types/Pvp/PlayerMMR';
+import type { PlayerRegionIndexResponse } from '../types/Pvp/PlayerRegionIndex';
 import type { MatchHistoryResponse } from '../types/Pvp/MatchHistory';
 import type { MatchDetailsResponse } from '../types/Pvp/MatchDetails';
 import type { NameServiceResponse } from '../types/Pvp/NameService';
@@ -143,6 +144,22 @@ export class PvpApi {
     return this.client.requestPD<CompetitiveUpdatesResponse>(
       region,
       `mmr/v1/players/${uuid}/competitiveupdates?queue=competitive`,
+      {
+        method: 'GET',
+        signal: options?.signal,
+      }
+    );
+  }
+
+  /**
+   * [API Docs](https://valdocs.prometheuz.me/endpoint/player-region-index)
+   */
+  public async getPlayerRegionIndex(region: Region, puuid: string, seasonID: string, options?: RequestOptions) {
+    const searchParams = new URLSearchParams({ seasonID });
+
+    return this.client.requestPD<PlayerRegionIndexResponse>(
+      region,
+      `region-index/v1/players/${puuid}?${searchParams}`,
       {
         method: 'GET',
         signal: options?.signal,

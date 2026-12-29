@@ -8,3 +8,4 @@ export * from './MatchHistory';
 export * from './NameService';
 export * from './PlayerLoadout';
 export * from './PlayerMMR';
+export * from './PlayerRegionIndex';

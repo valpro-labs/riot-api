@@ -74,6 +74,21 @@ describe('Riot API Endpoints', () => {
       expect(mockClient.requestPD).toHaveBeenCalledWith('na', 'mmr/v1/players/uuid-123/competitiveupdates?queue=competitive', { method: 'GET' });
     });
 
+    it('gets region index for the requested player and season', async () => {
+      const puuid = '492f77ca-aafe-5d26-92c5-b11919d2b532';
+      const seasonID = 'd816f426-48ea-f052-117f-9697a155b319';
+      const response = { subject: puuid, seasonId: seasonID, platformGroup: 'pc', regionData: {} };
+      const { signal } = new AbortController();
+      mockClient.requestPD.mockResolvedValue(response);
+
+      await expect(api.getPlayerRegionIndex('ap', puuid, seasonID, { signal })).resolves.toEqual(response);
+      expect(mockClient.requestPD).toHaveBeenCalledWith(
+        'ap',
+        `region-index/v1/players/${puuid}?seasonID=${seasonID}`,
+        { method: 'GET', signal }
+      );
+    });
+
     it('postHideActRankBadge sends the hide flag and expects no content', async () => {
       await api.postHideActRankBadge('ap', '039acf5e-7805-56f4-afa7-3d63486d228a', false);
       expect(mockClient.requestPD).toHaveBeenCalledWith(
